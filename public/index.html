@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarcisio Dantas · Portfólio Técnico em TI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav>
+    <div class="nv">
+      <span class="logo">&lt;Tarcisio/&gt;</span>
+      <a href="#inicio" class="hm">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#materias">Matérias</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero" id="inicio">
+      <div class="w">
+        <small>Técnico em Informática para Internet · SENAI Benedito Bentes</small>
+        <h1>Tarcisio Nunes Martins Dantas Filho</h1>
+        <p>Estou começando minha carreira em tecnologia e aprendendo desenvolvimento de software. Neste portfólio mostro matérias do curso e alguns trabalhos que fiz.</p>
+
+        <div class="btns">
+          <a class="btn b1" href="#projetos">Ver meus projetos</a>
+          <a class="btn b2" href="#materias">Ver matérias</a>
+          <a class="btn b2" href="#contato">Falar comigo</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="sobre">
+      <div class="w">
+        <h2>Sobre mim</h2>
+        <p class="lead">Quem sou e o que busco.</p>
+        <div class="box">
+          Tenho 19 anos e estudo o curso Técnico em Informática para Internet no SENAI, em Maceió. Também tenho uma formação técnica na área da indústria. Estou usando este portfólio para guardar o que aprendi ao longo do curso e mostrar meus projetos. Estou procurando minha primeira oportunidade na área de tecnologia.
+        </div>
+        <div class="stats">
+          <div class="st"><b id="subject-count">0</b> matérias de informática</div>
+          <div class="st"><b>2</b> cursos técnicos</div>
+          <div class="st"><b id="project-count">0</b> projetos em destaque</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="materias">
+      <div class="w">
+        <h2>Matérias</h2>
+        <p class="lead">Filtre por área e veja o que aprendi em cada uma.</p>
+        <div class="tabs" id="tabs"></div>
+        <div class="grid" id="subjects-list">
+          <p class="lead">Carregando matérias...</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="w">
+        <h2>Meus projetos</h2>
+        <p class="lead">Alguns trabalhos que fiz durante o curso.</p>
+        <div id="projects-list">
+          <p class="lead">Carregando projetos...</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="w">
+        <h2>Contato</h2>
+        <p class="lead">Vamos conversar?</p>
+        <div class="ct" id="contacts-list">
+          <p class="lead">Carregando contatos...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+  <footer>© 2026 Tarcisio Dantas · Portfólio do curso técnico em TI</footer>
+  <button class="fab" id="edit-button" type="button">✏️ Editar</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

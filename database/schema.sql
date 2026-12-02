@@ -1,0 +1,59 @@
+CREATE DATABASE IF NOT EXISTS portfolio_tarcisio
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE portfolio_tarcisio;
+
+CREATE TABLE IF NOT EXISTS subjects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(100) NOT NULL UNIQUE,
+  area VARCHAR(80) NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  description TEXT NOT NULL,
+  technologies VARCHAR(255) NOT NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS projects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(100) NOT NULL UNIQUE,
+  title VARCHAR(180) NOT NULL,
+  subtitle VARCHAR(255) NOT NULL,
+  description TEXT NOT NULL,
+  my_part TEXT NULL,
+  technologies VARCHAR(255) NOT NULL,
+  details JSON NOT NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS contacts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  type VARCHAR(40) NOT NULL UNIQUE,
+  label VARCHAR(100) NOT NULL,
+  value VARCHAR(255) NOT NULL,
+  sort_order INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS images (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  subject_id INT NULL,
+  project_id INT NULL,
+  path VARCHAR(500) NOT NULL,
+  alt_text VARCHAR(255) NOT NULL,
+  is_cover BOOLEAN NOT NULL DEFAULT FALSE,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_images_subject
+    FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE,
+  CONSTRAINT fk_images_project
+    FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE,
+  UNIQUE KEY uq_subject_image_path (subject_id, path),
+  UNIQUE KEY uq_project_image_path (project_id, path),
+  CONSTRAINT chk_image_owner
+    CHECK ((subject_id IS NOT NULL AND project_id IS NULL) OR
+           (subject_id IS NULL AND project_id IS NOT NULL))
+);
